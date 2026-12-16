@@ -28,7 +28,16 @@ def test_heuristic_pipeline_extracts_invoice(invoice_text):
     assert r.data["total_amount"] == 550.0
     assert len(r.data["line_items"]) == 2
     assert r.extractor == "heuristic"
-    assert r.needs_review  # modest heuristic confidence on a text doc stays below the threshold
+    assert r.needs_review
+
+
+def test_rule_based_results_always_need_review(invoice_text):
+    """Even a score above every threshold must not auto-approve a document no LLM has read."""
+    lenient = get_settings().model_copy(update={
+        "confidence_threshold": 0.0, "field_confidence_threshold": 0.0, "classification_threshold": 0.0})
+    r = DocumentPipeline(settings=lenient).process(invoice_text.encode(), "inv.txt").result
+    assert r.needs_review
+    assert r.review_reasons == ["Extracted by built-in rules (no LLM configured)"]
 
 
 def test_gemini_pipeline_auto_approves_confident_extraction(invoice_text, gemini_invoice_response):

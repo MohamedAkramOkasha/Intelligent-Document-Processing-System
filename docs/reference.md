@@ -135,7 +135,7 @@ A document goes to review if **any** of the following is true:
 - a required field < `FIELD_CONFIDENCE_THRESHOLD` (or missing);
 - any validation **error**;
 - document type uncertain;
-- the rule-based fallback was used while an LLM is configured.
+- the data was extracted by the built-in rules instead of an LLM.
 
 When a reviewer approves a document, every field is marked `human_verified` with confidence 1.0.
 

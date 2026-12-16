@@ -119,8 +119,10 @@ class DocumentPipeline:
             doc_threshold=s.confidence_threshold, field_threshold=s.field_confidence_threshold,
             class_threshold=s.classification_threshold,
         )
-        if extractor_name.startswith("heuristic") and s.llm_available:
-            reasons.append("Extracted by rule-based fallback instead of the LLM")
+        if extractor_name.startswith("heuristic"):
+            # Regex rules are never reliable enough to skip a human check, whatever the score.
+            reasons.append("Extracted by rule-based fallback instead of the LLM" if s.llm_available
+                           else "Extracted by built-in rules (no LLM configured)")
         return ExtractionResult(
             document_type=doc_type,
             classification_confidence=round(classification_confidence, 3),

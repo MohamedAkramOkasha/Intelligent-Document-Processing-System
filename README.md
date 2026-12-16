@@ -13,7 +13,7 @@ Upload an invoice, receipt or contract and get clean, structured data back. When
 5. **Decide**: confident results are approved automatically, and the rest go to a review queue.
 6. **Export** approved data to Excel, CSV or JSON.
 
-It also runs without an API key, using simple built-in rules instead of an LLM. Those results are less reliable, so more of them go to review.
+It also runs without an API key, using simple built-in rules instead of an LLM. Those results are less reliable, so they always go to review.
 
 ## Run it with Docker
 
